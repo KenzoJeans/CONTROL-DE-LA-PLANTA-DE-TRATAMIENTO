@@ -1353,42 +1353,42 @@ try:
                     st.info("Sin registros de salida en el periodo.")
 
             st.markdown("---")
-st.write("**🔮 Proyección de Agotamiento de Stock**")
+            st.write("**🔮 Proyección de Agotamiento de Stock**")
 
-N_COLS = 3
-items_stock = list(STOCK_INICIAL.items())
+            N_COLS = 3
+            items_stock = list(STOCK_INICIAL.items())
 
-for fila in range(0, len(items_stock), N_COLS):
-    proj_cols = st.columns(N_COLS)
-    for j, (prod, stock_ini) in enumerate(items_stock[fila:fila + N_COLS]):
-        actual      = stock_ini + resumen_inv.get(prod, 0)
-        df_sal_prod = df_k[
-            (df_k['NOMBRE DEL QUIMICO'] == prod) &
-            (df_k['QUE PROCESO VA A REALIZAR'].astype(str).str.upper() == 'SALIDA')
-        ].dropna(subset=['FECHA'])
-        with proj_cols[j]:
-            if not df_sal_prod.empty and len(df_sal_prod) >= 2:
-                consumo_d  = df_sal_prod['CANTIDAD'].sum()
-                primer_dia = df_sal_prod['FECHA'].min()
-                ultimo_dia = df_sal_prod['FECHA'].max()
-                dias_rango = max(1, (ultimo_dia - primer_dia).days)
-                tasa       = consumo_d / dias_rango
-                if tasa > 0:
-                    dias_rest = int(actual / tasa)
-                    color_p   = "#4CAF50" if dias_rest > 30 else \
-                                 ("#FFEB3B" if dias_rest > 10 else "#F44336")
-                    st.markdown(f"""
-                    <div style="background:#1E1E2E;border-radius:12px;padding:16px;
-                        border-left:6px solid {color_p};margin-bottom:12px;">
-                        <small style="color:#AAA;">{prod}</small><br>
-                        <b style="color:{color_p};font-size:1.4rem;">{dias_rest} días</b><br>
-                        <small style="color:#888;">stock restante estimado</small><br>
-                        <small style="color:#AAA;">Tasa: {tasa:.2f} kg/día</small>
-                    </div>""", unsafe_allow_html=True)
-                else:
-                    st.info(f"{prod}: sin consumo detectado.")
-            else:
-                st.info(f"{prod}: insuficientes datos para proyectar.")
+            for fila in range(0, len(items_stock), N_COLS):
+                proj_cols = st.columns(N_COLS)
+                for j, (prod, stock_ini) in enumerate(items_stock[fila:fila + N_COLS]):
+                    actual      = stock_ini + resumen_inv.get(prod, 0)
+                    df_sal_prod = df_k[
+                        (df_k['NOMBRE DEL QUIMICO'] == prod) &
+                        (df_k['QUE PROCESO VA A REALIZAR'].astype(str).str.upper() == 'SALIDA')
+                    ].dropna(subset=['FECHA'])
+                    with proj_cols[j]:
+                        if not df_sal_prod.empty and len(df_sal_prod) >= 2:
+                            consumo_d  = df_sal_prod['CANTIDAD'].sum()
+                            primer_dia = df_sal_prod['FECHA'].min()
+                            ultimo_dia = df_sal_prod['FECHA'].max()
+                            dias_rango = max(1, (ultimo_dia - primer_dia).days)
+                            tasa       = consumo_d / dias_rango
+                            if tasa > 0:
+                                dias_rest = int(actual / tasa)
+                                color_p   = "#4CAF50" if dias_rest > 30 else \
+                                             ("#FFEB3B" if dias_rest > 10 else "#F44336")
+                                st.markdown(f"""
+                                <div style="background:#1E1E2E;border-radius:12px;padding:16px;
+                                    border-left:6px solid {color_p};margin-bottom:12px;">
+                                    <small style="color:#AAA;">{prod}</small><br>
+                                    <b style="color:{color_p};font-size:1.4rem;">{dias_rest} días</b><br>
+                                    <small style="color:#888;">stock restante estimado</small><br>
+                                    <small style="color:#AAA;">Tasa: {tasa:.2f} kg/día</small>
+                                </div>""", unsafe_allow_html=True)
+                            else:
+                                st.info(f"{prod}: sin consumo detectado.")
+                        else:
+                            st.info(f"{prod}: insuficientes datos para proyectar.")
 
             st.markdown("---")
             with st.expander("📋 Historial detallado de movimientos"):
