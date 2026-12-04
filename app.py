@@ -1352,7 +1352,7 @@ try:
                 else:
                     st.info("Sin registros de salida en el periodo.")
 
-                st.markdown("---")
+            st.markdown("---")
             st.write("**🔮 Proyección de Agotamiento de Stock**")
 
             N_COLS = 3
