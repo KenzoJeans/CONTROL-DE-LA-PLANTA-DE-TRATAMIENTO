@@ -10,6 +10,8 @@ Este repositorio se creó para dar seguimiento a todos los aspectos relacionados
 - Generar procesos más eficientes.
 - Hacer el trabajo más práctico para el operario de la planta.
 
+El inventario técnico de las aplicaciones visibles está en [Trazabilidad de aplicaciones](TRAZABILIDAD_APLICACIONES.md).
+
 ## ¿Qué controla el dashboard?
 
 | Módulo | Descripción |
